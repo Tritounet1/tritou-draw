@@ -1,0 +1,19 @@
+[package]
+name = "tritou_draw_core"
+description = "Core of tritou-draw: 2D vector scenes, keyframe animation, rendering and exports."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+png.workspace = true
+gif.workspace = true
+resvg.workspace = true
+svgtypes.workspace = true
+
+[lints]
+workspace = true

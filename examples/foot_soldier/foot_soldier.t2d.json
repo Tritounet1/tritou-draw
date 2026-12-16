@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "canvas": { "width": 256, "height": 256 },
+  "palette": {
+    "background_dark": "#132238",
+    "background_light": "#5d9be0",
+    "beard": "#6b4226",
+    "cape": "#b8322c",
+    "cape_shadow": "#6e1a1a",
+    "gold": "#e2b85c",
+    "gold_dark": "#9a7228",
+    "outline": "#1a1620",
+    "skin": "#f2c49b",
+    "skin_shadow": "#c98d66",
+    "steel": "#e4e9f0",
+    "steel_shadow": "#7b8696",
+    "tabard": "#2f6fc0",
+    "tabard_shadow": "#1c4380",
+    "wood": "#7a4a24"
+  },
+  "layers": [
+    {
+      "name": "card",
+      "rect": { "x": 8.0, "y": 8.0, "w": 240.0, "h": 240.0, "r": 18.0 },
+      "fill": {
+        "radial": {
+          "c": [128.0, 96.0],
+          "r": 190.0,
+          "stops": [[0.0, "$background_light"], [1.0, "$background_dark"]]
+        }
+      }
+    },
+    {
+      "name": "portrait",
+      "clip": "card",
+      "children": [
+        {
+          "name": "rays",
+          "fill": "#ffffff",
+          "opacity": 0.18,
+          "children": [
+            { "name": "ray_1", "polygon": [[128.0, 96.0], [60.0, 8.0], [96.0, 8.0]] },
+            { "name": "ray_2", "polygon": [[128.0, 96.0], [160.0, 8.0], [196.0, 8.0]] },
+            { "name": "ray_3", "polygon": [[128.0, 96.0], [248.0, 40.0], [248.0, 84.0]] },
+            { "name": "ray_4", "polygon": [[128.0, 96.0], [8.0, 50.0], [8.0, 96.0]] }
+          ]
+        },
+        {
+          "name": "cape",
+          "path": "M96 158 C70 176 52 214 42 256 L214 256 C204 214 186 176 160 158 Z",
+          "fill": {
+            "linear": {
+              "from": [0.0, 158.0],
+              "to": [0.0, 256.0],
+              "stops": [[0.0, "$cape"], [1.0, "$cape_shadow"]]
+            }
+          },
+          "stroke": { "color": "$outline", "width": 4.0, "behind": true },
+          "pivot": [128.0, 158.0]
+        },
+        {
+          "name": "spear",
+          "pivot": [202.439728, 256.0],
+          "children": [
+            {
+              "name": "shaft",
+              "path": "M190 256 L197 256 L210 62 L204 62 Z",
+              "fill": "$wood",
+              "stroke": { "color": "$outline", "width": 3.0, "behind": true }
+            },
+            {
+              "name": "spearhead",
+              "path": "M207 14 C217 32 218 50 207 66 C196 50 197 32 207 14 Z",
+              "fill": {
+                "linear": {
+                  "from": [198.0, 0.0],
+                  "to": [216.0, 0.0],
+                  "stops": [[0.0, "$steel"], [1.0, "$steel_shadow"]]
+                }
+              },
+              "stroke": { "color": "$outline", "width": 3.0, "behind": true }
+            },
+            {
+              "name": "spearhead_highlight",
+              "path": "M206 24 C201 36 201 48 205 58",
+              "fill": "none",
+              "stroke": { "color": "#ffffff", "width": 2.0, "opacity": 0.7 }
+            }
+          ]
+        },
+        {
+          "name": "torso",
+          "pivot": [128.0, 256.0],
+          "children": [
+            {
+              "name": "neck",
+              "rect": { "x": 113.0, "y": 128.0, "w": 30.0, "h": 40.0, "r": 8.0 },
+              "fill": "$skin_shadow"
+            },
+            {
+              "name": "head",
+              "pivot": [128.0, 142.0],
+              "children": [
+                {
+                  "name": "ear_l",
+                  "ellipse": { "c": [95.0, 106.0], "r": [7.0, 10.0] },
+                  "fill": "$skin_shadow",
+                  "stroke": { "color": "$outline", "width": 3.0, "behind": true }
+                },
+                {
+                  "name": "ear_r",
+                  "ellipse": { "c": [161.0, 106.0], "r": [7.0, 10.0] },
+                  "fill": "$skin_shadow",
+                  "stroke": { "color": "$outline", "width": 3.0, "behind": true }
+                },
+                {
+                  "name": "face",
+                  "ellipse": { "c": [128.0, 106.0], "r": [33.0, 37.0] },
+                  "fill": {
+                    "radial": {
+                      "c": [128.0, 106.0],
+                      "r": 40.0,
+                      "focal": [118.0, 96.0],
+                      "stops": [[0.0, "#ffe1c4"], [0.6, "$skin"], [1.0, "$skin_shadow"]]
+                    }
+                  },
+                  "stroke": { "color": "$outline", "width": 4.0, "behind": true }
+                },
+                {
+                  "name": "cheeks",
+                  "fill": "#e2786a",
+                  "opacity": 0.35,
+                  "children": [
+                    { "name": "cheek_l", "ellipse": { "c": [108.0, 118.0], "r": [7.0, 4.0] } },
+                    { "name": "cheek_r", "ellipse": { "c": [148.0, 118.0], "r": [7.0, 4.0] } }
+                  ]
+                },
+                {
+                  "name": "beard",
+                  "path": "M97 112 C99 140 116 147 128 147 C140 147 157 140 159 112 C152 126 141 131 128 131 C115 131 104 126 97 112 Z",
+                  "fill": "$beard",
+                  "stroke": { "color": "$outline", "width": 3.0, "behind": true }
+                },
+                {
+                  "name": "mustache",
+                  "path": "M114 124 C120 118 126 120 128 123 C130 120 136 118 142 124 C136 125 131 127 128 126 C125 127 120 125 114 124 Z",
+                  "fill": "$beard",
+                  "stroke": { "color": "$outline", "width": 2.0 }
+                },
+                {
+                  "name": "nose",
+                  "path": "M129 104 C134 112 134 116 126 117",
+                  "fill": "none",
+                  "stroke": { "color": "$skin_shadow", "width": 3.0 }
+                },
+                {
+                  "name": "eyes",
+                  "pos": [0.0, 3.0],
+                  "pivot": [128.0, 103.0],
+                  "children": [
+                    {
+                      "name": "eye_l",
+                      "ellipse": { "c": [115.0, 103.0], "r": [4.0, 5.5] },
+                      "fill": "$outline"
+                    },
+                    {
+                      "name": "eye_r",
+                      "ellipse": { "c": [141.0, 103.0], "r": [4.0, 5.5] },
+                      "fill": "$outline"
+                    },
+                    { "name": "glint_l", "circle": { "c": [116.5, 101.0], "r": 1.5 }, "fill": "#ffffff" },
+                    { "name": "glint_r", "circle": { "c": [142.5, 101.0], "r": 1.5 }, "fill": "#ffffff" }
+                  ]
+                },
+                {
+                  "name": "eyebrows",
+                  "fill": "none",
+                  "stroke": { "color": "$beard", "width": 4.5 },
+                  "pos": [0.0, 4.0],
+                  "children": [
+                    { "name": "eyebrow_l", "polyline": [[106.0, 94.0], [121.0, 92.0]] },
+                    { "name": "eyebrow_r", "polyline": [[135.0, 92.0], [150.0, 94.0]] }
+                  ]
+                },
+                {
+                  "name": "plume",
+                  "path": "M127 68 C116 44 136 20 166 24 C150 32 142 46 137 70 Z",
+                  "fill": {
+                    "linear": {
+                      "from": [120.0, 70.0],
+                      "to": [160.0, 24.0],
+                      "stops": [[0.0, "$cape_shadow"], [1.0, "$cape"]]
+                    }
+                  },
+                  "stroke": { "color": "$outline", "width": 3.0, "behind": true },
+                  "pos": [0.0, -13.0],
+                  "pivot": [132.0, 69.0]
+                },
+                {
+                  "name": "helmet",
+                  "path": "M91 99 C91 58 165 58 165 99 Z",
+                  "fill": {
+                    "linear": {
+                      "from": [96.0, 0.0],
+                      "to": [162.0, 0.0],
+                      "stops": [[0.0, "$steel"], [0.5, "#c6ced9"], [1.0, "$steel_shadow"]]
+                    }
+                  },
+                  "stroke": { "color": "$outline", "width": 4.0, "behind": true },
+                  "pos": [0.0, -13.0]
+                },
+                {
+                  "name": "helmet_highlight",
+                  "path": "M104 88 C104 74 112 68 120 66",
+                  "fill": "none",
+                  "stroke": { "color": "#ffffff", "width": 3.0, "opacity": 0.8 },
+                  "pos": [0.0, -13.0]
+                },
+                {
+                  "name": "headband",
+                  "rect": { "x": 92.0, "y": 88.0, "w": 72.0, "h": 9.0, "r": 3.0 },
+                  "fill": "$gold",
+                  "stroke": { "color": "$outline", "width": 2.5 },
+                  "pos": [0.0, -13.0]
+                },
+                {
+                  "name": "brim",
+                  "ellipse": { "c": [128.0, 99.0], "r": [47.0, 8.0] },
+                  "fill": "$steel_shadow",
+                  "stroke": { "color": "$outline", "width": 3.5, "behind": true },
+                  "pos": [0.0, -13.0]
+                },
+                {
+                  "name": "nasal",
+                  "rect": { "x": 125.0, "y": 95.0, "w": 6.0, "h": 19.0, "r": 2.5 },
+                  "fill": "$steel",
+                  "stroke": { "color": "$outline", "width": 2.5, "behind": true },
+                  "pos": [0.0, -12.0]
+                }
+              ]
+            },
+            {
+              "name": "breastplate",
+              "path": "M96 172 C104 160 152 160 160 172 L174 256 L82 256 Z",
+              "fill": {
+                "linear": {
+                  "from": [86.0, 0.0],
+                  "to": [170.0, 0.0],
+                  "stops": [[0.0, "$steel"], [0.55, "#b9c2ce"], [1.0, "$steel_shadow"]]
+                }
+              },
+              "stroke": { "color": "$outline", "width": 4.0, "behind": true }
+            },
+            {
+              "name": "tabard",
+              "path": "M108 178 L148 178 L158 256 L98 256 Z",
+              "fill": {
+                "linear": {
+                  "from": [0.0, 178.0],
+                  "to": [0.0, 256.0],
+                  "stops": [[0.0, "$tabard"], [1.0, "$tabard_shadow"]]
+                }
+              },
+              "stroke": { "color": "$outline", "width": 3.0 }
+            },
+            {
+              "name": "trim",
+              "path": "M108 178 L148 178",
+              "fill": "none",
+              "stroke": { "color": "$gold", "width": 4.0 }
+            },
+            {
+              "name": "emblem",
+              "polygon": [
+                [128.0, 194.0],
+                [133.0, 207.0],
+                [146.0, 212.0],
+                [133.0, 217.0],
+                [128.0, 230.0],
+                [123.0, 217.0],
+                [110.0, 212.0],
+                [123.0, 207.0]
+              ],
+              "fill": "$gold",
+              "stroke": { "color": "$gold_dark", "width": 2.0 }
+            },
+            {
+              "name": "pauldron_l",
+              "ellipse": { "c": [92.0, 178.0], "r": [26.0, 19.0] },
+              "fill": {
+                "radial": {
+                  "c": [86.0, 172.0],
+                  "r": 30.0,
+                  "stops": [[0.0, "#ffffff"], [0.35, "$steel"], [1.0, "$steel_shadow"]]
+                }
+              },
+              "stroke": { "color": "$outline", "width": 4.0, "behind": true }
+            },
+            {
+              "name": "pauldron_r",
+              "ellipse": { "c": [164.0, 178.0], "r": [26.0, 19.0] },
+              "fill": {
+                "radial": {
+                  "c": [158.0, 172.0],
+                  "r": 30.0,
+                  "stops": [[0.0, "#ffffff"], [0.35, "$steel"], [1.0, "$steel_shadow"]]
+                }
+              },
+              "stroke": { "color": "$outline", "width": 4.0, "behind": true }
+            },
+            {
+              "name": "rivets",
+              "fill": "$gold",
+              "children": [
+                { "name": "rivet_l", "circle": { "c": [92.0, 186.0], "r": 3.0 } },
+                { "name": "rivet_r", "circle": { "c": [164.0, 186.0], "r": 3.0 } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "frame",
+      "rect": { "x": 8.0, "y": 8.0, "w": 240.0, "h": 240.0, "r": 18.0 },
+      "fill": "none",
+      "stroke": { "color": "$gold", "width": 6.0 }
+    }
+  ],
+  "clips": [
+    {
+      "name": "idle",
+      "duration": 2.0,
+      "loop": true,
+      "fps": 12.0,
+      "tracks": [
+        {
+          "piece": "cape",
+          "prop": "path",
+          "ease": "smooth",
+          "keys": [
+            [0.0, "M96 158 C70 176 52 214 42 256 L214 256 C204 214 186 176 160 158 Z"],
+            [0.9, "M96 158 C60 184 68 220 70 256 L238 256 C236 206 204 174 160 158 Z"],
+            [1.3, "M96 158 C62 182 62 218 62 256 L232 256 C228 208 200 175 160 158 Z"],
+            [2.0, "M96 158 C70 176 52 214 42 256 L214 256 C204 214 186 176 160 158 Z"]
+          ]
+        },
+        { "piece": "plume", "prop": "rot", "wave": { "amp": 9.0, "period": 1.0 } },
+        { "piece": "head", "prop": "rot", "wave": { "amp": 1.5, "period": 2.0, "phase": 0.25 } },
+        { "piece": "torso", "prop": "sy", "wave": { "amp": 0.012, "period": 2.0 } },
+        { "piece": "spear", "prop": "rot", "wave": { "amp": 1.0, "period": 2.0, "phase": 0.1 } },
+        {
+          "piece": "eyes",
+          "prop": "sy",
+          "keys": [[0.0, 1], [1.55, 1], [1.62, 0.1], [1.7, 1], [2.0, 1]]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[workspace]
+resolver = "3"
+members = ["crates/tritou_draw_core", "crates/tritou_draw"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+
+[workspace.dependencies]
+tritou_draw_core = { path = "crates/tritou_draw_core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+clap = { version = "4", features = ["derive"] }
+png = "0.18"
+gif = "0.14"
+resvg = { version = "0.51", default-features = false }
+svgtypes = "0.16"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.dev.package."*"]
+opt-level = 3
